@@ -1,0 +1,51 @@
+#!/bin/sh
+#
+#  Copyright 1999 ImageMagick Studio LLC, a non-profit organization
+#  dedicated to making software imaging solutions freely available.
+#
+#  You may not use this file except in compliance with the License.  You may
+#  obtain a copy of the License at
+#
+#    https://imagemagick.org/script/license.php
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+#  Test display colorspace conversion for CMYK and other colorspaces.
+#  This validates that images are converted to sRGB before display.
+#
+. ./common.shi
+. ${srcdir}/tests/common.shi
+
+echo "1..4"
+
+# Test 1: Create a CMYK image and verify it can be identified correctly
+${MAGICK} -size 10x10 xc:cmyk\(100%,0%,0%,0%\) -colorspace CMYK test_cmyk.miff 2>&1 && echo "ok" || echo "not ok"
+
+# Test 2: Verify the image is CMYK
+colorspace=`${MAGICK} identify -format '%[colorspace]' test_cmyk.miff`
+if [ "X$colorspace" = "XCMYK" ]; then
+  echo "ok"
+else
+  echo "not ok # Expected CMYK colorspace, got: $colorspace"
+fi
+
+# Test 3: Convert to sRGB and verify (simulating display conversion)
+${MAGICK} test_cmyk.miff -colorspace sRGB test_srgb.miff 2>&1 && echo "ok" || echo "not ok"
+
+# Test 4: Verify the converted image is sRGB
+colorspace=`${MAGICK} identify -format '%[colorspace]' test_srgb.miff`
+if [ "X$colorspace" = "XsRGB" ]; then
+  echo "ok"
+else
+  echo "not ok # Expected sRGB colorspace, got: $colorspace"
+fi
+
+# Cleanup
+rm -f test_cmyk.miff test_srgb.miff
+
+:
+

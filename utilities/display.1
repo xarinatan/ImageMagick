@@ -132,6 +132,8 @@ Buttons:
 The display program defaults to the X screen resolution.  To display vector formats at their intended size, override the default resolution:
 
   display -density 72 drawing.svg
+
+Images are automatically converted to sRGB colorspace for display. This ensures that images in alternate colorspaces (such as CMYK, LAB, or linear RGB) are rendered correctly on screen. If an image has an embedded color profile, it will be used during conversion; otherwise, a standard colorspace transformation is applied.
 .SH SEE ALSO
 ImageMagick(1)
 

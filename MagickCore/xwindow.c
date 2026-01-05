@@ -48,6 +48,8 @@
 #include "MagickCore/color.h"
 #include "MagickCore/color-private.h"
 #include "MagickCore/colormap.h"
+#include "MagickCore/colorspace.h"
+#include "MagickCore/colorspace-private.h"
 #include "MagickCore/composite.h"
 #include "MagickCore/constitute.h"
 #include "MagickCore/display.h"
@@ -5529,6 +5531,32 @@ MagickPrivate MagickBooleanType XMakeImage(Display *display,
       assert((size_t) width == window->image->columns);
       height=(unsigned int) window->image->rows;
       assert((size_t) height == window->image->rows);
+      /*
+        Convert to sRGB for display if needed.
+      */
+      if (IssRGBColorspace(window->image->colorspace) == MagickFalse)
+        {
+          Image
+            *display_image;
+
+          /*
+            Clone and convert image to sRGB for display.
+          */
+          display_image=CloneImage(window->image,0,0,MagickTrue,exception);
+          if (display_image != (Image *) NULL)
+            {
+              if (TransformImageColorspace(display_image,sRGBColorspace,
+                  exception) != MagickFalse)
+                {
+                  if (window->image != image)
+                    window->image=DestroyImage(window->image);
+                  window->image=display_image;
+                  window->destroy=MagickTrue;
+                }
+              else
+                display_image=DestroyImage(display_image);
+            }
+        }
     }
   /*
     Create X image.

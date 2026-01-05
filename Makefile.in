@@ -6199,6 +6199,7 @@ TESTS_TESTS = \
   tests/validate-compare.tap \
   tests/validate-composite.tap \
   tests/validate-convert.tap \
+  tests/validate-display-colorspace.tap \
   tests/validate-formats-disk.tap \
   tests/validate-formats-map.tap \
   tests/validate-formats-memory.tap \
