@@ -24,7 +24,7 @@
 %  You may not use this file except in compliance with the License.  You may  %
 %  obtain a copy of the License at                                            %
 %                                                                             %
-%    https://imagemagick.org/script/license.php                               %
+%    https://imagemagick.org/license/                                         %
 %                                                                             %
 %  Unless required by applicable law or agreed to in writing, software        %
 %  distributed under the License is distributed on an "AS IS" BASIS,          %
@@ -3514,6 +3514,10 @@ static MagickBooleanType RenderMVGContent(Image *image,
                     (void) GetNextToken(q,&q,extent,token);
                     (void) CloneString(&graphic_context[n]->id,token);
                   }
+                if (n > MagickMaxRecursionDepth)
+                  (void) ThrowMagickException(exception,GetMagickModule(),
+                    DrawError,"VectorGraphicsNestedTooDeeply","`%s'",
+                    image->filename);
                 break;
               }
             if (LocaleCompare("mask",token) == 0)

@@ -17,9 +17,10 @@ on:
     paths:
     - .github/workflows/release.yml
 
-name: Release
 permissions:
   contents: read
+
+name: Release
 jobs:
   version:
     name: Set version
@@ -339,7 +340,7 @@ jobs:
   windows_msix:
     name: Create Msix ${{matrix.quantum}}${{matrix.hdri_flag}}
     if: github.event_name != 'pull_request'
-    runs-on: windows-2022
+    runs-on: windows-2025
     environment: release
     needs:
       - version

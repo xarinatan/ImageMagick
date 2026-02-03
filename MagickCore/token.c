@@ -23,7 +23,7 @@
 %  You may not use this file except in compliance with the License.  You may  %
 %  obtain a copy of the License at                                            %
 %                                                                             %
-%    https://imagemagick.org/script/license.php                               %
+%    https://imagemagick.org/license/                                         %
 %                                                                             %
 %  Unless required by applicable law or agreed to in writing, software        %
 %  distributed under the License is distributed on an "AS IS" BASIS,          %
@@ -518,6 +518,7 @@ MagickExport MagickBooleanType GlobExpression(
         target=DestroyString(target);
         break;
       }
+#if !defined(MAGICKCORE_WINDOWS_SUPPORT) || defined(__CYGWIN__)
       case '\\':
       {
         pattern+=GetUTFOctets(pattern);
@@ -525,6 +526,7 @@ MagickExport MagickBooleanType GlobExpression(
           break;
         magick_fallthrough;
       }
+#endif
       default:
       {
         if (case_insensitive != MagickFalse)
